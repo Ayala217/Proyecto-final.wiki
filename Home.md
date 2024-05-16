@@ -251,11 +251,12 @@ Aplicación de la fórmula para hallar el número de usuarios en cada VLAN: 2^8 
 
 > **Nota:** Cabe recalcar que el grupo del proyecto ha dado una estimación de la cantidad de empleados, pacientes y dispositivos como impresoras y teléfonos que podría tener un hospital y con base a ello, definir la cantidad de usuarios que se consideraría suficiente 
 
-##TCP tracker
-*Se realizó la configuración del protocolo TCP en la sección de programming tanto del Smartphone tracker y Server tracker, basándonos en los ejemplos proporcionados por Packet Tracer, en el Smartphone se configuró un TCP client con java script en el cual la información de la PDU era un número generado aleatoriamente entre 30 y 45 para simular la temperatura del paciente en la red SOHO y en el servidor un TCP server con el mismo lenguaje, en este añadimos una alerta que se activa cuando el número/temperatura es mayor a 40.
-*Codigo Smartphone
+## TCP tracker
 
-`
+*Se realizó la configuración del protocolo TCP en la sección de programming tanto del Smartphone tracker y Server tracker, basándonos en los ejemplos proporcionados por Packet Tracer, en el Smartphone se configuró un TCP client con java script en el cual la información de la PDU era un número generado aleatoriamente entre 30 y 45 para simular la temperatura del paciente en la red SOHO y en el servidor un TCP server con el mismo lenguaje, en este añadimos una alerta que se activa cuando el número/temperatura es mayor a 40.
+### Codigo Smartphone
+
+
 var serverIP = "209.174.52.12";
 var serverPort = 1234;
 var protocolName = "MyProtocol2";
@@ -302,9 +303,9 @@ function loop() {
 	
 	delay(5000);
 }
-`
-*Código Server
-`
+
+### Código Server
+
 var port = 1234;
 var protocolName = "MyProtocol2";
 var pduType = "MyPDU2";
@@ -376,7 +377,7 @@ client.onReceiveWithPDUInfo = function(data, pduInfo) {
 	// start listening on port
 	Serial.println(server.listen(port));
 }
-`
+
 
 ## Obstáculos encontrados durante el desarrollo del proyecto
 
