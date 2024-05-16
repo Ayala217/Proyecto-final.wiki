@@ -255,6 +255,8 @@ Aplicación de la fórmula para hallar el número de usuarios en cada VLAN: 2^8 
 
 * En un principio se había configurado el dispositivo Switch multicapa como el "router" de la red del hospital, sin embargo, esto dió lugar a numerosos problemas de conexión, pues por ejemplo, las conexiones entre VLAN no funcionaban, por lo que el grupo del proyecto decidió volver a realizar la topología pero esa vez utilizando el switch multicapa como un switch más de la red del hospital y el router _Claro_ como router de dicha red.
 
+* Durante la programación del protocolo tcp para el envío de los pdu del smarthphone tracker y el server tracker se logró llevar la información únicamente hasta el servidor, nos fue imposible realizar el envío de esta nuevamente hacía el hospital para su visualización por los usuarios encargados de esto, por las limitaciones y librerías que maneja Packet Tracer nuestras posibles soluciones a los errores presentados no eran validos.
+
 ## Descripción del trabajo en grupo
 
 Durante la realización del presente proyecto se ha trabajado en conjunto para la simulación de la topología de red, es decir, que cada integrante participó activamente en el procedimiento del proyecto, lo que se distingue de anteriores prácticas, puesto que con el fin de optimizar el tiempo en la realización de las prácticas, cada integrante se encargaba de investigar por aparte las soluciones a retos presentados anteriormente para luego, explicar de forma mutua las soluciones que cada participante había encontrado, sin embargo, para la presente práctica se ha decidido realizar dichas tareas de forma conjunta debido a la mayor carga que representaba lo requerido por el presente proyecto.
