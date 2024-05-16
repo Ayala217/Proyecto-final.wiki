@@ -107,6 +107,175 @@ Después de haber terminado toda la configuración de la red del hospital, el si
 
 Dicho módulo tiene la funcionalidad de añadir puertos seriales que permiten la conexión entre redes con una distancia considerable.
 
+### Asignar direcciones IP a las interfaces seriales de los router.
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/4bfb5565-bd25-4411-9b07-69659e740145)
+
+##### Fig 11. Pestaña de configuración del router _Claro_
+
+Los detalles sobre las direcciones IP asignadas se encontrarán más adelante en la tabla de direccionamiento.
+
+### Configurar el protocolo _eigrp_
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/3799ba4d-8ac0-4c28-ada5-1e02cab9fe5a)
+
+##### Fig 12. Configuración del protocolo _eigrp_ en el router _Claro_
+
+El presente protocolo permite el enrutamiento dinámico entre distintas redes IP, funciona mediante la detección de "vecinos" que permiten el aprendizaje dinámico de las características de otros routers[1]. Entiendase _vecinos_ como los routers directamente conectados y con los cuales están dispuestos al intercambio de información[2]. Una vez entendida la funcionalidad del protocolo, es posible describir la funcionalidad del  comando visto en la _Fig 12_, la cual es permitir que las direcciones IP pertenecientes a las  redes _161.130.0.0_ y _11.0.0.0_ accedan a las funcionalidades del protocolo eigrp, de este modo, se ha permitido la comunicación entre distintas redes.
+
+## Red SOHO
+
+El grupo del proyecto realizó el siguiente procedimiento para la configuración de la red con dispositivos IoT:
+
+### Asignar una dirección IP en la pestaña _LAN_ del dispositivo _Home Gateway_
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/a6504f93-b3eb-4e8f-b6b2-46a247b76136)
+
+##### Fig 13. Home Gateway de la red SOHO
+
+De esta forma, se va a permitir la conexión de dispositivos IoT y terminales al _Home Gateway y posteriormente, al router de la red.
+
+### Desde cada dispositivo IoT, activar el _Home Gateway_ como _IoT Server_
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/7e773bbd-72ca-452d-b42a-afb2d1e0581e)
+
+##### Fig 14. Dispositivo "Window" de la red SOHO.
+
+### Conectar los nodos terminales de la red al dispositivo _Home Gateway_
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/b2b70762-0d36-4951-affd-dccd041d654a)
+
+##### Fig 15. Ejemplo de conexión inalámbrica al dispositivo _Home Gateway_
+
+### Verificar que sea posible controlar los dispositivos IoT desde un nodo terminal
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/3f9b8320-5754-4a33-b4c1-2dc083d25dab)
+
+##### Fig 16. Vista de la aplicación "IoT monitor" desde el dispositivo _Smartphone_
+
+De esta forma se observa que ya es posible tener control sobre los distintos dispositivos IoT, por lo que se podría decir que se ha logrado configurar de forma exitosa la red SOHO, sin embargo, aún no es posible realizar una conexión externa a las demás redes de la topología, por que los siguientes pasos fueron los próximos a realizar:
+
+### Asignar direcciones en el apartado "Internet" del dispositivo _Home Gateway_
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/8eac8f5f-40f2-4b3e-89c3-913738330dc0)
+
+##### Fig 17. Pestaña Internet 
+
+Los detalles sobre las direcciones IP serán descritas más adelante en la tabla de direccionamiento de la topología de red.
+
+### Desde el dispositivo "Cloud", habilitar la conexión del cable coaxial con el puerto _Ethernet6_ 
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/6a62f0b7-9671-4572-aeec-171f54675be9)
+
+##### Fig 18. Dispositivo Cloud
+
+De este modo, ya sería posible realizar la conexión entre la red SOHO con las demás redes externas.
+
+
+## Red de servidores
+
+A continuación se verá observada la configuración de los protocolos DNS y HTTP para la conexión con la página web del hospital.
+
+### Servidor Web
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/0d17d744-3734-4271-a696-f5e5e4f50bfd)
+
+##### Fig 19. Servidor Web
+
+Para la configuración de la página web del hospital, se introduce el código en html en los distintos archivos dados por el servicio tomando el archivo _index.html_ como el archivo principal.
+
+### Servidor DNS
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/a191db8f-ed62-4db5-8c16-1be016fee088)
+
+##### Fig 20. Servicio DNS del servidor DNS
+
+Para configurar el servicio DNS con la página alojada en el servidor Web, es necesario ir a la pestaña de servicios del servidor DNS para así introducir el nombre al que le desea colocar a la página web y asignar la dirección IP del servidor Web, de este modo, ya es posible buscar la página mediante el nombre asignado y no por su dirección IP del servidor.
+
+![image](https://github.com/Ayala217/Proyecto-final/assets/140421850/29a87127-c519-4770-b5ae-63fb8ebed3ca)
+
+##### Fig 21. Visualización de la página
+
+La anterior imagen evidencia la búsqueda de la página mediante el nombre asignado en el servidor DNS.
+
+## Tabla de direccionamiento y subneteo
+
+### Tabla de direcciones de la red Hospital
+
+| Dispositivo | Dirección IP | Máscara de subred | Default Gateway |
+|--------------|--------------|--------------|---------------|
+|   PC4  |  172.17.20.5   | 255.255.255.0    | 172.17.20.1     |
+| PC5    | 172.17.20.6    | 255.255.255.0    | 172.17.20.1     |
+| PC6    | 172.17.50.5    | 255.255.255.0    | 172.17.50.1     |
+| PC7    | 172.17.50.6    | 255.255.255.0    | 172.17.50.1     |
+| Printer    | 172.17.60.2    | 255.255.255.0    | 172.17.60.1     |
+| Smartphone_Paciente   | 172.17.20.21    | 255.255.255.0    | 172.17.20.1     |
+| Wireless_Patient2    | 172.17.20.20    | 255.255.255.0    | 172.17.20.1     |
+| Wireless_Doctor    | 172.17.55.21    | 255.255.255.0    | 172.17.55.1     |
+| Server-DHCP    | 172.17.55.10    | 255.255.255.0    | 172.17.55.1     |
+
+Cabe recalcar que los nodos terminales PC se les ha asignado de forma dinámica sus direcciones IP mediante el servicio DHCP del servidor.
+
+### Tabla de direcciones de la red de servidores
+
+| Dispositivo | Dirección IP | Máscara de subred | Default Gateway |
+|--------------|--------------|--------------|---------------|
+|   Server_Web  |  209.174.52.10   | 255.255.255.0    | 209.174.52.1     |
+| Server_Tracker    | 209.174.52.12    | 255.255.255.0    | 209.172.52.1    |
+| Server_DNS    | 209.174.52.11    | 255.255.255.0    | 209.172.52.1    |
+
+### Tabla de direcciones de la red SOHO
+
+| Dispositivo | Dirección IP | Máscara de subred | Default Gateway |
+|--------------|--------------|--------------|---------------|
+|   Light(IoT1)  |  192.169.0.101   | 255.255.0.0    | 192.169.0.1     |
+|   Door(IoT0)  |  192.169.0.106   | 255.255.0.0    | 192.169.0.1     |
+|   Window(IoT2)  |  192.169.0.100   | 255.255.0.0    | 192.169.0.1     |
+|   Smartphone_tracker  |  192.169.0.105   | 255.255.0.0    | 192.169.0.1     |
+|   Printer  |  192.169.0.110   | 255.255.0.0    | 192.169.0.1     |
+|   Laptop  |  192.169.0.109   | 255.255.0.0    | 192.169.0.1     |
+|   PC-OF  |  192.169.0.111   | 255.255.0.0    | 192.169.0.1     |
+|   Movistar(Fastethernet0/0)  |  200.190.2.1   | 255.255.255.240    | NA     |
+
+### Subneteo de la red hospital
+
+Subneteo para todas las VLAN presentes en la red Hospital
+
+#### Número de usuarios
+
+Máscara de subred (binario): 11111111.11111111.11111111.00000000
+
+Máscara de subred (decimal): 255.255.255.0
+
+Aplicación de la fórmula para hallar el número de usuarios en cada VLAN: 2^8 - 2 = 254 usuarios disponibles
+
+> **Nota:** Cabe recalcar que el grupo del proyecto ha dado una estimación de la cantidad de empleados, pacientes y dispositivos como impresoras y teléfonos que podría tener un hospital y con base a ello, definir la cantidad de usuarios que se consideraría suficiente 
+
+## Obstáculos encontrados durante el desarrollo del proyecto
+
+* En un principio se había configurado el dispositivo Switch multicapa como el "router" de la red del hospital, sin embargo, esto dió lugar a numerosos problemas de conexión, pues por ejemplo, las conexiones entre VLAN no funcionaban, por lo que el grupo del proyecto decidió volver a realizar la topología pero esa vez utilizando el switch multicapa como un switch más de la red del hospital y el router _Claro_ como router de dicha red.
+
+## Descripción del trabajo en grupo
+
+Durante la realización del presente proyecto se ha trabajado en conjunto para la simulación de la topología de red, es decir, que cada integrante participó activamente en el procedimiento del proyecto, lo que se distingue de anteriores prácticas, puesto que con el fin de optimizar el tiempo en la realización de las prácticas, cada integrante se encargaba de investigar por aparte las soluciones a retos presentados anteriormente para luego, explicar de forma mutua las soluciones que cada participante había encontrado, sin embargo, para la presente práctica se ha decidido realizar dichas tareas de forma conjunta debido a la mayor carga que representaba lo requerido por el presente proyecto.
+
+## Referencias
+
+* [1] Cisco. Introducción a EIGRP. 10 de agosto de 2005: https://www.cisco.com/c/es_mx/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/13669-1.html
+
+* [2] CCNA. Funcionamiento de EIGRP: https://ccnadesdecero.es/funcionamiento-de-eigrp/
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
