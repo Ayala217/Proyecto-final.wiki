@@ -251,6 +251,133 @@ Aplicación de la fórmula para hallar el número de usuarios en cada VLAN: 2^8 
 
 > **Nota:** Cabe recalcar que el grupo del proyecto ha dado una estimación de la cantidad de empleados, pacientes y dispositivos como impresoras y teléfonos que podría tener un hospital y con base a ello, definir la cantidad de usuarios que se consideraría suficiente 
 
+##TCP tracker
+*Se realizó la configuración del protocolo TCP en la sección de programming tanto del Smartphone tracker y Server tracker, basándonos en los ejemplos proporcionados por Packet Tracer, en el Smartphone se configuró un TCP client con java script en el cual la información de la PDU era un número generado aleatoriamente entre 30 y 45 para simular la temperatura del paciente en la red SOHO y en el servidor un TCP server con el mismo lenguaje, en este añadimos una alerta que se activa cuando el número/temperatura es mayor a 40.
+*Codigo Smartphone
+
+`
+var serverIP = "209.174.52.12";
+var serverPort = 1234;
+var protocolName = "MyProtocol2";
+var pduType = "MyPDU2";
+var pduColor = 0xff00ff;
+
+var client;
+var count = 0;
+var min = 30;
+var max = 45;
+
+function setup() {
+	// create client
+	client = new TCPClient();
+	
+	// when the client state changes
+	client.onConnectionChange = function(type) {
+		Serial.println("connection changed: " + type);
+	};
+	
+	// when receiving data
+	client.onReceiveWithPDUInfo = function(data, pduInfo) {
+		Serial.println("received: " + client.remoteIP()
+			+ ":" + client.remotePort() + ", " + data);
+		
+		pduInfo.addInMessage("I got some data.");
+		pduInfo.setAccepted();
+	};
+	
+	// connect to server
+	Serial.println(client.connect(serverIP, serverPort));
+}
+
+function loop() {
+	var randomTemperature = Math.floor(Math.random() * (max - min + 1)) + min;
+	var data = "Temperature: " + randomTemperature;
+
+	// create pdu info, set the fields and add a msg
+	var pduInfo = new PDUInfo(pduColor)
+	pduInfo.setOutFormat(protocolName, pduType, {"type": "REQUEST", "data": data})
+	pduInfo.addOutMessage("Temperature data sent: " + data)
+	
+	client.sendWithPDUInfo(data, pduInfo);
+	
+	delay(5000);
+}
+`
+*Código Server
+`
+var port = 1234;
+var protocolName = "MyProtocol2";
+var pduType = "MyPDU2";
+var pduColor = 0xff00ff;
+
+var server;
+var count = 0;
+
+function setup() {
+	// add custom PDU with definition
+	Simulation.addCustomPDU(protocolName, pduType, {
+		"title": "My PDU2",
+		"units": "Bits",
+		"unit_marks": [
+			16
+		],
+		"width": 32,
+		"fields": [
+			{
+				"value": "TYPE: {type}",
+				"size": 32
+			},
+			{
+				"value": "DATA: {data}",
+				"size": 32
+			}
+		]
+	});
+	
+	// create server
+	server = new TCPServer();
+	
+	// when new client is connected
+	server.onNewClient = function(client) {
+	
+		Serial.println("new client: " + client.remoteIP()
+			+ ":" + client.remotePort());
+			
+		// when the client state changes
+		client.onConnectionChange = function(type) {
+			Serial.println("connection changed: " + type);
+		};
+		
+		// when receiving data from client
+		// when receiving data from client
+client.onReceiveWithPDUInfo = function(data, pduInfo) {
+    // print it and then disconnect
+    Serial.println("received: " + client.remoteIP() + ":" + client.remotePort() + ", " + data);
+    
+    // Obtener el valor de data de la PDU
+    var valor = parseInt(data.split(":")[1]); // Supongo que el formato de data es "TYPE: valor"
+
+    // Verificar si el valor es mayor a 40
+    if (valor > 40) {
+        Serial.println("¡Temperatura por encima de 40 grados!");
+    }
+
+    // add msgs to pdu info and set the out pdu format
+    pduInfo.addInMessage("I got some data.");
+    pduInfo.addOutMessage("I am sending back the same data.");
+    pduInfo.setOutFormat(protocolName, pduType, {"type": "REPLY", "data": data});
+    
+    // send it back
+    client.sendWithPDUInfo(data, pduInfo);
+};
+
+	};
+	
+	// start listening on port
+	Serial.println(server.listen(port));
+}
+`
+
 ## Obstáculos encontrados durante el desarrollo del proyecto
 
 * En un principio se había configurado el dispositivo Switch multicapa como el "router" de la red del hospital, sin embargo, esto dió lugar a numerosos problemas de conexión, pues por ejemplo, las conexiones entre VLAN no funcionaban, por lo que el grupo del proyecto decidió volver a realizar la topología pero esa vez utilizando el switch multicapa como un switch más de la red del hospital y el router _Claro_ como router de dicha red.
